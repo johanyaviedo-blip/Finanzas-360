@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Financiero — 3 Vistas</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-switcher">
+    <button class="tab-btn active" data-view="resumen">1. Resumen (S/ vs $)</button>
+    <button class="tab-btn" data-view="metas">2. Metas (€)</button>
+    <button class="tab-btn" data-view="familia">3. Familia ($)</button>
+  </header>
+
+  <main class="viewport">
+    <!-- VISTA 1: INGRESOS VS GASTOS / GASTOS DIARIOS / EGRESOS -->
+    <section id="view-resumen" class="view active">
+      <div class="top-bar">
+        <span class="user-title">Dueno</span>
+        <div class="top-actions">
+          <span class="notif-badge" title="Notificaciones">🔔 <em>1</em></span>
+          <button type="button" class="link-exit" id="btnExit">Salir</button>
+        </div>
+      </div>
+
+      <div class="currency-row">
+        <span>Ver montos en:</span>
+        <div class="segmented" role="group" aria-label="Moneda">
+          <button type="button" class="seg-btn active" data-currency="PEN">Soles</button>
+          <button type="button" class="seg-btn" data-currency="USD">Dólares</button>
+        </div>
+      </div>
+
+      <!-- Tarjeta: Ingresos vs Gastos -->
+      <article class="card collapsible" data-card="ingresos-gastos">
+        <div class="card-head">
+          <div>
+            <h2>INGRESOS VS GASTOS</h2>
+            <p class="card-sub">Junio 2026 · Solo movimientos de este mes</p>
+          </div>
+          <button type="button" class="chevron-btn" aria-label="Alternar tarjeta">▾</button>
+        </div>
+        <div class="card-body">
+          <div class="io-grid">
+            <div class="io-box income">
+              <span class="io-label">Ingresos</span>
+              <strong class="io-value" id="valIngresos">S/ 17,036.88</strong>
+            </div>
+            <div class="io-box expense">
+              <span class="io-label">Gastos reales</span>
+              <strong class="io-value" id="valGastosMes">S/ 2,655.23</strong>
+            </div>
+          </div>
+          <div class="net-row">
+            <span>Balance neto</span>
+            <strong id="valBalance">S/ 14,381.65</strong>
+          </div>
+        </div>
+      </article>
+
+      <!-- Tarjeta: Gastos diarios -->
+      <article class="card collapsible" data-card="gastos-diarios">
+        <div class="card-head">
+          <div>
+            <h2 id="titleDaily">GASTOS DIARIOS — MES ACTUAL (SOLES)</h2>
+          </div>
+          <button type="button" class="chevron-btn" aria-label="Alternar tarjeta">▾</button>
+        </div>
+        <div class="card-body">
+          <div id="dailyBars" class="bar-chart daily-bars" aria-label="Gastos diarios"></div>
+          <div class="chart-meta">
+            <span>Día 1</span>
+            <span id="dailyTotal">Total mes · S/ 2,005.55</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Tarjeta: Egresos 2026 -->
+      <article class="card collapsible" data-card="egresos-anio">
+        <div class="card-head">
+          <div>
+            <h2>EGRESOS 2026</h2>
+            <p class="card-sub">Gastos reales mes a mes</p>
+          </div>
+          <button type="button" class="chevron-btn" aria-label="Alternar tarjeta">▾</button>
+        </div>
+        <div class="card-body">
+          <div id="monthlyBars" class="bar-chart monthly-bars" aria-label="Egresos mes a mes"></div>
+          <div class="chart-meta">
+            <span>2026</span>
+            <span id="yearTotal">Total año · S/ 2,655.23</span>
+          </div>
+        </div>
+      </article>
+
+      <button type="button" class="fab-clarita" id="btnClarita">💬 Clarita</button>
+
+      <nav class="bottom-nav" aria-label="Navegación principal">
+        <button type="button" class="nav-item active"><span>D</span><small>Inicio</small></button>
+        <button type="button" class="nav-item"><span>C</span><small>Cuentas</small></button>
+        <button type="button" class="nav-item"><span>M</span><small>Movim.</small></button>
+        <button type="button" class="nav-item"><span>P</span><small>Pagos</small></button>
+        <button type="button" class="nav-item"><span>👤</span><small>Perfil</small></button>
+      </nav>
+    </section>
+
+    <!-- VISTA 2: METAS Y OBJETIVOS -->
+    <section id="view-metas" class="view goals-theme">
+      <div class="goals-header">
+        <button type="button" class="icon-circle" id="btnCloseGoals" aria-label="Cerrar">✕</button>
+        <h1>Metas</h1>
+      </div>
+
+      <article class="goals-summary">
+        <div class="summary-title">🏆 Resumen de tus objetivos</div>
+        <div class="summary-stats">
+          <div>
+            <small>⚑ Metas totales</small>
+            <strong id="goalsCount">2</strong>
+          </div>
+          <div>
+            <small>◫ Total ahorrado</small>
+            <strong id="goalsSavedTotal">€11825</strong>
+          </div>
+        </div>
+        <div class="progress-block">
+          <div class="progress-label">Progreso general</div>
+          <div class="progress-track">
+            <div class="progress-fill purple" id="overallGoalBar" style="width: 55%;"></div>
+          </div>
+          <span class="progress-pct" id="overallGoalPct">55.0% Completo</span>
+        </div>
+      </article>
+
+      <div id="goalsList"></div>
+
+      <button type="button" class="fab-goal" id="btnAddGoal">+ Crear objetivo</button>
+    </section>
+
+    <!-- VISTA 3: CUENTA FAMILIAR / PRESUPUESTO Y RECIBOS -->
+    <section id="view-familia" class="view family-theme">
+      <div class="family-header">
+        <div class="family-user">
+          <span class="avatar-m">M</span>
+          <div>
+            <strong>My Family</strong>
+            <small>Shared account</small>
+          </div>
+        </div>
+        <span class="crown-badge" title="Cuenta compartida">👑</span>
+      </div>
+
+      <article class="family-card">
+        <div class="budget-top">
+          <div>
+            <span class="muted-label">Your budget</span>
+            <div class="budget-fraction" id="budgetFraction">547$/800$</div>
+          </div>
+          <div class="budget-left" id="budgetLeft">$365 <span>left</span></div>
+        </div>
+        <div class="progress-track slim">
+          <div class="progress-fill mint" id="budgetBar" style="width: 68.4%;"></div>
+        </div>
+      </article>
+
+      <article class="family-card">
+        <h2 class="section-heading">Monthly spendings</h2>
+        <div class="spend-chart">
+          <div class="y-axis">
+            <span>$300</span>
+            <span>$200</span>
+            <span>$100</span>
+            <span>$0</span>
+          </div>
+          <div id="weekSpendBars" class="week-bars"></div>
+        </div>
+      </article>
+
+      <article class="receipts-sheet">
+        <div class="sheet-handle"></div>
+        <div class="receipts-head">
+          <h2>Recent receipts</h2>
+          <button type="button" class="search-btn" id="btnSearchReceipt" aria-label="Buscar recibo">🔍</button>
+        </div>
+        <ul id="receiptsList" class="receipts-list"></ul>
+      </article>
+
+      <button type="button" class="fab-plus" id="btnAddReceipt" aria-label="Agregar recibo">+</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
